@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_mini_stock_move_tree" model="ir.ui.view">
+        <field name="model">mini.stock.move</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="move_type"/>
+                <field name="quantity"/>
+                <field name="signed_qty"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mini_stock_move_form" model="ir.ui.view">
+        <field name="model">mini.stock.move</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="date"/>
+                        <field name="product_id"/>
+                        <field name="move_type"/>
+                        <field name="quantity"/>
+                        <field name="signed_qty"/>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mini_stock_move" model="ir.actions.act_window">
+        <field name="name">Moves</field>
+        <field name="res_model">mini.stock.move</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_mini_stock_move" parent="menu_mini_inventory_root"
+              action="action_mini_stock_move" name="Stock Moves"/>
+</odoo>

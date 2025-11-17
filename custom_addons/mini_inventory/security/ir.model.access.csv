@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+cat,cat,model_mini_category,,1,1,1,1
+prod,prod,model_mini_product,,1,1,1,1
+move,move,model_mini_stock_move,,1,1,1,1
+dash,dash,model_mini_inventory_dashboard,,1,0,0,0

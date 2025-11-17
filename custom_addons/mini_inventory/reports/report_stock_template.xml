@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<odoo>
+    <template id="report_stock_pdf">
+        <t t-call="web.minimal_layout">
+            <h2>Stock Report</h2>
+            <table class="table table-sm">
+                <tr>
+                    <th>Name</th><th>Qty</th><th>Cost</th><th>Value</th>
+                </tr>
+                <t t-foreach="docs" t-as="p">
+                    <tr>
+                        <td><t t-esc="p.name"/></td>
+                        <td><t t-esc="p.qty_on_hand"/></td>
+                        <td><t t-esc="p.cost_price"/></td>
+                        <td><t t-esc="p.stock_value"/></td>
+                    </tr>
+                </t>
+            </table>
+        </t>
+    </template>
+</odoo>

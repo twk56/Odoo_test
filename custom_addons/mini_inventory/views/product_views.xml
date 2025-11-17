@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_mini_product_tree" model="ir.ui.view">
+        <field name="model">mini.product</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="qty_on_hand"/>
+                <field name="cost_price"/>
+                <field name="sale_price"/>
+                <field name="stock_value"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mini_product_form" model="ir.ui.view">
+        <field name="model">mini.product</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_reorder" type="object" string="Reorder"/>
+                    <button name="action_report_stock" type="object" string="Print Stock Report"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="default_code"/>
+                        <field name="category_id"/>
+                        <field name="cost_price"/>
+                        <field name="sale_price"/>
+                        <field name="qty_on_hand" readonly="1"/>
+                        <field name="stock_value" readonly="1"/>
+                        <field name="minimum_qty"/>
+                        <field name="can_reorder"/>
+                    </group>
+                    <notebook>
+                        <page string="Moves">
+                            <field name="move_ids">
+                                <tree editable="bottom">
+                                    <field name="date"/>
+                                    <field name="move_type"/>
+                                    <field name="quantity"/>
+                                    <field name="signed_qty"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mini_product" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">mini.product</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_mini_product_graph" model="ir.actions.act_window">
+        <field name="name">Products / Stock</field>
+        <field name="res_model">mini.product</field>
+        <field name="view_mode">graph,pivot,tree,form</field>
+    </record>
+
+    <menuitem id="menu_mini_inventory_root" name="Mini Inventory"/>
+    <menuitem id="menu_mini_product" parent="menu_mini_inventory_root" action="action_mini_product" name="Products"/>
+</odoo>

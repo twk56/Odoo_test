@@ -1,0 +1,46 @@
+# Root .gitignore for this repo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtualenv
+.venv/
+venv/
+env/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and test/coverage
+*.log
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Build
+build/
+dist/
+*.egg-info/
+*.whl
+
+# Node
+node_modules/
+
+# Secrets / env
+.env
+config/odoo/odoo.conf
+config/odoo.conf
+config/odoo
+
+# Odoo filestore
+odoo/filestore/

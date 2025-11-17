@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<odoo>
+    <report
+        id="action_report_stock"
+        model="mini.product"
+        string="Stock Report"
+        report_type="qweb-pdf"
+        name="mini_inventory.report_stock_pdf"
+        file="stock_report"/>
+</odoo>
